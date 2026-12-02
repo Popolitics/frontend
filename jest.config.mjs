@@ -10,7 +10,10 @@ const config = {
   collectCoverageFrom: [
     "app/**/*.{ts,tsx}",
     "components/**/*.{ts,tsx}",
+    "lib/**/*.{ts,tsx}",
     "!app/layout.tsx",
+    "!app/lab-*/**",
+    "!components/reactbits/**",
     "!**/*.d.ts",
   ],
   coverageReporters: ["text", "lcov"],

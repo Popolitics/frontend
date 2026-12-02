@@ -31,12 +31,13 @@ in its detail, and lib/data/amendements.json (SERVER ONLY, bill pages, by
 dossier ref) for every bill that has a page. One file per kind of record,
 not per record: the generated data stays a handful of files to review.
 
-Usage: python3 scripts/build-deputes.py [data_root]
+Usage: python3 scripts/build-deputes.py
+       DATA_ROOT=/data python3 scripts/build-deputes.py
 Downloads are kept like the bronze layer of the data lake (Popolitics/data,
-lib/config.py): <data_root>/AN/bronze/<file>, same file name as the data
-repo when it already ingests the source (scrutins.json.zip). data_root:
-argument, else $DATA_ROOT, else scripts/.cache. Point it at the data lake to
-reuse its bronze files instead of downloading them again.
+lib/config.py, same DATA_ROOT variable): <DATA_ROOT>/AN/bronze/<file>, same
+file name as the data repo when it already ingests the source
+(scrutins.json.zip). Without DATA_ROOT: scripts/.cache. Point it at the data
+lake to reuse its bronze files instead of downloading them again.
 Paris, Lyon and Marseille are only known at city level in the commune
 table: one of their postal codes returns every MP of the city.
 """
@@ -48,7 +49,8 @@ OUT_FICHES = os.path.join(HERE, "..", "lib", "data", "fiches.json")
 OUT_SCRUTINS = os.path.join(HERE, "..", "lib", "data", "scrutins.json")
 OUT_INDEX = os.path.join(HERE, "..", "lib", "data", "scrutins-index.json")
 OUT_AMDTS = os.path.join(HERE, "..", "lib", "data", "amendements.json")
-DATA_ROOT = sys.argv[1] if len(sys.argv) > 1 else os.getenv("DATA_ROOT") or os.path.join(HERE, ".cache")
+# same variable as the data repo (lib/config.py); file names under it are constants
+DATA_ROOT = os.path.realpath(os.getenv("DATA_ROOT") or os.path.join(HERE, ".cache"))
 
 AN = "https://data.assemblee-nationale.fr/static/openData/repository/17"
 # name → (bronze path under DATA_ROOT, URL)
@@ -174,6 +176,15 @@ def majorite(dn):
     return top[0] if best and len(top) == 1 else None
 
 
+def avant(t, prefixe, separateurs, motif):
+    """Text after `prefixe` up to the first separator (or the end), if it
+    fully matches `motif`; else None."""
+    if not t.startswith(prefixe):
+        return None
+    morceau = re.split(separateurs, t[len(prefixe):], maxsplit=1)[0]
+    return morceau if re.fullmatch(motif, morceau) else None
+
+
 def titre_court(titre, dossier):
     """Short title derived from the official one (no invention): what was
     voted (amendment n°, article, whole text…) + the bill's name."""
@@ -183,10 +194,10 @@ def titre_court(titre, dossier):
         quoi = f"{m.group(1).capitalize()} n° {m.group(2)}"
     elif t.startswith("l'ensemble"):
         quoi = "Vote sur l'ensemble"
-    elif (m := re.match(r"l'article ([\w -]+?)(?: du | de la | de l'|$)", t)):
-        quoi = f"Article {m.group(1).strip()}"
-    elif (m := re.match(r"la (motion [^(]+?)(?: déposée| du | de la |$)", t)):
-        quoi = m.group(1)[0].upper() + m.group(1)[1:]
+    elif (art := avant(t, "l'article ", r" du | de la | de l'", r"[\w -]+")):
+        quoi = f"Article {art.strip()}"
+    elif (motion := avant(t, "la ", r" déposée| du | de la ", r"motion [^(]+")):
+        quoi = motion[0].upper() + motion[1:]
     else:
         quoi = None
     # censure: "Motion de censure (49.3) · déposée par …", from the official title

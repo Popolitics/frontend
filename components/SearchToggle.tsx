@@ -22,12 +22,6 @@ export default function SearchToggle() {
       action="/recherche"
       role="search"
       className="flex items-center"
-      onKeyDown={(e) => {
-        if (e.key === "Escape") {
-          setValue("");
-          setOpen(false);
-        }
-      }}
     >
       <label htmlFor="nav-search" className="sr-only">
         Rechercher un député, un texte ou un code postal
@@ -39,6 +33,12 @@ export default function SearchToggle() {
         type="search"
         value={value}
         onChange={(e) => setValue(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            setValue("");
+            setOpen(false);
+          }
+        }}
         onBlur={() => {
           if (!value) setOpen(false);
         }}

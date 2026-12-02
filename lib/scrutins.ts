@@ -120,7 +120,7 @@ export function scrutinsMarquants(n = 4) {
     (s.type === "MOC" ? 3e3 : s.type === "SPS" ? 2e3 : s.titreCourt.startsWith("Vote sur l'ensemble") ? 1e3 : 0) + s.votants;
   const choisis = [...semaine].sort((a, b) => poids(b) - poids(a)).slice(0, n);
   choisis.sort((a, b) => (b.date + String(b.numero).padStart(6, "0")).localeCompare(a.date + String(a.numero).padStart(6, "0")));
-  const dates = choisis.map((s) => s.date).sort();
+  const dates = choisis.map((s) => s.date).sort((a, b) => a.localeCompare(b));
   const [d0, d1] = [dates[0], dates[dates.length - 1]];
   // "du 24 au 26 novembre" (month said once when it is the same)
   const du = d0.slice(0, 7) === d1.slice(0, 7) ? String(Number(d0.slice(8, 10))) : jourMois(d0);

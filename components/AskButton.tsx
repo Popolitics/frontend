@@ -206,12 +206,12 @@ export default function AskButton() {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    envoyer(saisie);
+    void envoyer(saisie);
   };
   const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      envoyer(saisie);
+      void envoyer(saisie);
     }
   };
 
@@ -323,7 +323,7 @@ export default function AskButton() {
                         <Texte texte={m.content} />
                       ) : (
                         <p className="font-mono text-[12px] text-fg-muted">
-                          Je cherche dans les données officielles
+                          Je cherche dans les données officielles{" "}
                           <span className="inline-block w-5 animate-pulse">…</span>
                         </p>
                       )}
@@ -383,7 +383,7 @@ export default function AskButton() {
                       <button
                         key={r}
                         type="button"
-                        onClick={() => envoyer(r)}
+                        onClick={() => void envoyer(r)}
                         disabled={restant <= 0}
                         className="border border-border px-2.5 py-1 text-left text-[13px] text-fg transition-colors hover:border-brand hover:text-brand disabled:opacity-40"
                       >

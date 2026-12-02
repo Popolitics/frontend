@@ -91,7 +91,7 @@ function scrutinsCites(question: string) {
 /** MPs named in the question (full name or family name), or matching a postal code. */
 function elusCites(question: string) {
   const q = norm(question);
-  const cp = q.match(/\b\d{5}\b/);
+  const cp = /\b\d{5}\b/.exec(q);
   const parCp = cp ? trouverElus(cp[0]) : [];
   const parNom = ELUS.filter((e) => {
     const nom = norm(e.nom);
