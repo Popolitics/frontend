@@ -231,8 +231,7 @@ export default async function FicheDepute({ params }: { params: Promise<{ id: st
                       rel="noopener noreferrer"
                       className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-fg-muted underline decoration-sand-400 underline-offset-4 hover:text-brand"
                     >
-                      Texte officiel
-                      <ArrowUpRight size={11} aria-hidden="true" />
+                      Texte officiel<ArrowUpRight size={11} aria-hidden="true" />
                       <span className="sr-only">(nouvel onglet)</span>
                     </a>
                   </div>

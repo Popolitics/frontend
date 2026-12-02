@@ -22,8 +22,7 @@ export default function LigneScrutin({ s, titre }: { s: Item; titre?: string }) 
       >
         <span className="min-w-0">
           <span className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.06em] text-fg-muted uppercase">
-            n° {s.numero}
-            <span aria-hidden="true">·</span>
+            n° {s.numero}<span aria-hidden="true">·</span>
             <span className={fort ? "border border-ink-950 px-1.5 py-px text-fg" : ""}>{s.typeLibelle}</span>
           </span>
           <span

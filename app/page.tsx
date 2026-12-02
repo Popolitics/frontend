@@ -61,8 +61,7 @@ export default function Home() {
             </li>
           ))}
           <li className="inline-flex items-center gap-2">
-            <SeuilEtoile className="size-2.5" />
-            Seuil à atteindre
+            <SeuilEtoile className="size-2.5" />Seuil à atteindre
           </li>
         </ul>
       </section>

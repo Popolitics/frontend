@@ -97,8 +97,7 @@ export default function VotesDeputes({ lignes, groupes }: { lignes: LigneVote[];
             checked={atypiques}
             onChange={(e) => reset(setAtypiques)(e.target.checked)}
             className="size-4 accent-[var(--color-deco)]"
-          />
-          Votes atypiques uniquement
+          />Votes atypiques uniquement
         </label>
       </div>
 

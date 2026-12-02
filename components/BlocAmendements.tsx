@@ -165,8 +165,7 @@ export function LigneAmendement({ am, sansDate = false }: { am: Amendement; sans
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-fg-muted underline decoration-sand-400 underline-offset-4 hover:text-brand"
           >
-            Texte officiel
-            <ArrowUpRight size={11} aria-hidden="true" />
+            Texte officiel<ArrowUpRight size={11} aria-hidden="true" />
             <span className="sr-only">(nouvel onglet)</span>
           </a>
         </p>
@@ -222,8 +221,7 @@ export function FicheAmendement({ am }: { am: Amendement }) {
             rel="noopener noreferrer"
             className="relative mt-4 inline-flex items-center gap-1 font-mono text-[11px] text-brand underline decoration-deco decoration-2 underline-offset-[6px]"
           >
-            Texte officiel de l&apos;amendement
-            <ArrowUpRight size={11} aria-hidden="true" />
+            Texte officiel de l&apos;amendement<ArrowUpRight size={11} aria-hidden="true" />
             <span className="sr-only">(nouvel onglet)</span>
           </a>
         </div>

@@ -235,8 +235,7 @@ export default function AskButton() {
           aria-hidden="true"
           className="pointer-events-none mr-2 flex translate-x-2 items-center gap-1.5 border border-border bg-surface/95 px-2 py-1 font-mono text-[11px] whitespace-nowrap text-fg opacity-0 shadow-[0_6px_14px_-10px_rgba(17,44,92,.45)] backdrop-blur-sm transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
         >
-          Demander à POPolitics
-          <span className="border border-brand px-1 text-[10px] leading-none text-brand">IA</span>
+          Demander à POPolitics<span className="border border-brand px-1 text-[10px] leading-none text-brand">IA</span>
         </span>
         <span className="relative grid size-12 place-items-center transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-110">
           <Presence size={40} />
@@ -275,8 +274,7 @@ export default function AskButton() {
                 <Presence actif={enCours} size={40} />
                 <div className="min-w-0 flex-1">
                   <h2 id="assistant-titre" className="flex items-center gap-2 font-serif text-[26px] leading-none text-brand">
-                    Assistant POPolitics
-                    <span className="border border-brand px-1 py-px font-mono text-[10px] leading-none tracking-[0.08em] text-brand">IA</span>
+                    Assistant POPolitics<span className="border border-brand px-1 py-px font-mono text-[10px] leading-none tracking-[0.08em] text-brand">IA</span>
                   </h2>
                   <p className="mt-1.5 text-[13px] leading-snug text-fg-muted">
                     Répond uniquement à partir des données officielles de l&apos;Assemblée, avec ses sources. Ne donne pas de conseil de vote.
