@@ -883,6 +883,13 @@ export default function DomeGallery({
                       if (openingRef.current) return;
                       selectOrOpen(e.currentTarget as HTMLElement);
                     }}
+                    // [POPolitics] role="button": Enter / Space open it, like a click
+                    onKeyDown={e => {
+                      if (e.key !== 'Enter' && e.key !== ' ') return;
+                      e.preventDefault();
+                      if (openingRef.current) return;
+                      selectOrOpen(e.currentTarget as HTMLElement);
+                    }}
                     onPointerUp={e => {
                       if ((e.nativeEvent as PointerEvent).pointerType !== 'touch') return;
                       if (draggingRef.current) return;
