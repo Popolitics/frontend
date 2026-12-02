@@ -7,11 +7,26 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: /POPolitics/ })).toHaveAttribute("href", "/");
   });
 
-  it("affiche les liens de navigation", () => {
+  it("affiche les liens de navigation du wireframe", () => {
     render(<Header />);
-    expect(screen.getByRole("link", { name: "Assemblée nationale" })).toHaveAttribute("href", "/assemblee-nationale");
-    expect(screen.getByRole("link", { name: "Sénat" })).toHaveAttribute("href", "/senat");
-    expect(screen.getByRole("link", { name: "Parlement européen" })).toHaveAttribute("href", "/parlement-europeen");
-    expect(screen.getByRole("link", { name: "Connexion" })).toHaveAttribute("href", "/connexion");
+    for (const [name, href] of [
+      ["Scrutins", "/scrutins"],
+      ["Députés", "/deputes"],
+      ["Textes", "/textes"],
+      ["Méthode", "/methode"],
+    ]) {
+      // desktop + mobile menu
+      const links = screen.getAllByRole("link", { name });
+      expect(links.length).toBeGreaterThan(0);
+      links.forEach((l) => expect(l).toHaveAttribute("href", href));
+    }
+  });
+
+  it("propose la recherche et l'accès à Mon espace", () => {
+    render(<Header />);
+    expect(screen.getAllByRole("searchbox").length).toBeGreaterThan(0);
+    screen.getAllByRole("link", { name: "Mon espace" }).forEach((l) =>
+      expect(l).toHaveAttribute("href", "/mon-espace"),
+    );
   });
 });
