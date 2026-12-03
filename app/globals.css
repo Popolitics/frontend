@@ -1,26 +1,276 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Design tokens — see design.md (§2 colours, §3 typography, §4 shapes).
+ * In components, use the SEMANTIC tokens (bg-bg, text-fg, bg-brand,
+ * text-accent, border-border…), never the primitives or raw hex values.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Dark mode is not designed yet: `dark:` utilities only apply under an
+   explicit .dark class, never automatically from the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  /* Primitives (Figma palette, Moodboard - Grainy/Blur) */
+  --color-navy-50: #e8ecf4;
+  --color-navy-100: #c9d2e4;
+  --color-navy-900: #112c5c;
+  --color-red-50: #ffe9eb;
+  --color-red-500: #fd3848;
+  --color-red-700: #c41e2c;
+  --color-blue-500: #2f4bff;
+  --color-cream-50: #f6f0e8;
+  --color-sand-200: #dcd1c4;
+  --color-sand-400: #b8ac9d;
+  --color-ink-700: #3a3a3a;
+  --color-ink-950: #000000;
+  /* Vote palette — colour-blind safe blue/orange (wireframes) */
+  --color-vote-blue-50: #e3ecf7;
+  --color-vote-blue-500: #2f6db5;
+  --color-vote-blue-800: #1f4f87;
+  --color-vote-orange-50: #fbeadb;
+  --color-vote-orange-500: #c2610f;
+  --color-vote-orange-800: #8a4410;
+  --color-vote-gray-50: #ece7e0;
+  --color-vote-gray-500: #8c867e;
+
+  /* Semantics */
+  /* Page background: white (validated). Cream is reserved for paper surfaces (lib/paper.ts). */
+  --color-bg: #ffffff;
+  --color-bg-subtle: var(--color-sand-200);
+  --color-bg-inverse: var(--color-ink-950);
+  --color-surface: #ffffff;
+  --color-fg: var(--color-ink-950);
+  --color-fg-muted: var(--color-ink-700);
+  --color-fg-inverse: var(--color-cream-50);
+  --color-brand: var(--color-navy-900);
+  --color-accent: var(--color-red-700);
+  --color-deco: var(--color-red-500);
+  --color-border: var(--color-sand-200);
+  --color-border-strong: var(--color-ink-950);
+  --color-focus: var(--color-red-500);
+  --color-bg-info: var(--color-navy-50);
+
+  /* Votes — never use brand red/blue for Pour/Contre (design.md §2.3) */
+  --color-vote-pour: var(--color-vote-blue-500);
+  --color-vote-contre: var(--color-vote-orange-500);
+  --color-vote-abstention: var(--color-vote-gray-500);
+  --color-vote-non-votant: var(--color-sand-200);
+  --color-vote-pour-subtle: var(--color-vote-blue-50);
+  --color-vote-contre-subtle: var(--color-vote-orange-50);
+  --color-vote-abstention-subtle: var(--color-vote-gray-50);
+  --color-vote-pour-text: var(--color-vote-blue-800);
+  --color-vote-contre-text: var(--color-vote-orange-800);
+  --color-vote-abstention-text: var(--color-ink-700);
+
+  /* Legacy aliases (existing bg-background / text-foreground usages) */
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-fg);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-display), ui-serif, Georgia, serif;
+
+  /* Type scale (design.md §3) — mobile value first, `-lg` for md+ */
+  --text-display: 56px;
+  --text-display--line-height: 56px;
+  --text-display-lg: 96px;
+  --text-display-lg--line-height: 96px;
+  --text-h1: 40px;
+  --text-h1--line-height: 44px;
+  --text-h1-lg: 64px;
+  --text-h1-lg--line-height: 68px;
+  --text-h2: 30px;
+  --text-h2--line-height: 34px;
+  --text-h2-lg: 40px;
+  --text-h2-lg--line-height: 44px;
+  --text-h3: 20px;
+  --text-h3--line-height: 26px;
+  --text-h3-lg: 24px;
+  --text-h3-lg--line-height: 30px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+
+  /* Shapes */
+  --radius-input: 4px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
+
+/* In the base layer: components can adapt it (e.g. underlined field). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* MP card: emerges from the centre of the dome ("plunge"), then exit. */
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(28px) scale(0.55) rotateX(22deg);
+    filter: blur(10px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes cardOut {
+  to {
+    opacity: 0;
+    transform: perspective(900px) translateY(12px) scale(0.85) rotateX(-8deg);
+    filter: blur(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[cardIn"],
+  [class*="animate-[cardOut"] {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+/* MP card: comes out OF THE DOME'S DECK (starts from a tile's position and
+   size, --fx/--fy/--fs computed in ResultatsElus), then goes back in. */
+@keyframes cardFromDeck {
+  from {
+    opacity: 1;
+    transform: translate(var(--fx, 0), var(--fy, 0)) scale(var(--fs, 0.3)) rotate(-4deg);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cardToDeck {
+  to {
+    opacity: 0;
+    transform: translate(var(--fx, 0), var(--fy, 0)) scale(var(--fs, 0.3)) rotate(-4deg);
+  }
+}
+/* Compact list rows (4+ results) */
+/* List row hover: small card popping next to the cursor (ResultatsElus). */
+@keyframes previewPop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-7deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.05) rotate(2.5deg);
+  }
+  80% {
+    transform: scale(0.98) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[rowIn"] {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+/* Shared elements between pages (components/Partage.tsx): MP tile in
+   /deputes → header of the MP page. Smooth curve, light blur mid-flight to
+   hide the snapshot scaling (text, photo). */
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: morph-flou;
+}
+@keyframes morph-flou {
+  35% {
+    filter: blur(2px);
+  }
+}
+/* the old page fades out fast; the new page's content fades in on mount
+   (ficheIn, delayed) so nothing overlaps the card in flight */
+::view-transition-old(root) {
+  animation: 180ms ease-out both vt-sortie;
+}
+@keyframes vt-sortie {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ficheIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Hemicycle: seats light up one after another, from the left (the order
+   of the votes: pour, abstention, contre, then empty seats). Delay per seat
+   set inline by Hemicycle.tsx. OPACITY ONLY, fill-mode backwards: a CSS
+   transform on SVG circles (transform-box: fill-box) is rendered with
+   displaced seats by some engines (Safari), especially while scrolling,
+   and would stay applied after the animation. */
+.siege {
+  animation: siegeIn 0.5s ease-out backwards;
+}
+@keyframes siegeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siege {
+    animation: none;
+  }
+}
+
+/* Assistant panel: slides in from the right (AskButton.tsx) */
+@keyframes panneauIn {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
 }
